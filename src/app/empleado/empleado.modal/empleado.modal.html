@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>Formulario de Empleado</h2>
+    <mat-dialog-content class="mat-typography">
+        <p>
+            <mat-form-field appearance="fill" class="w-full">
+                <mat-label>Cargo</mat-label>
+                <mat-select #idCargo name="idCargo" [(ngModel)]="empleado.idCargo">
+                    @for (cargo of cargos; track cargo) {
+                    <mat-option [value]="cargo.idCargo">{{cargo.descripcion}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </p>
+        <p>
+            <mat-form-field class="w-full" appearance="fill">
+                <mat-label>Nombres</mat-label>
+                <input #nombres name="nombres" [(ngModel)]="empleado.nombres" matInput placeholder="Placeholder">
+            </mat-form-field>
+        </p>
+        <p>
+            <mat-form-field class="w-full" appearance="fill">
+                <mat-label>Apellidos</mat-label>
+                <input #apellidos name="apellidos" [(ngModel)]="empleado.apellidos" matInput placeholder="Placeholder">
+            </mat-form-field>
+        </p>
+        <p>
+            <mat-form-field class="w-full" appearance="fill">
+                <mat-label>Fec. Nac.</mat-label>
+                <input #fecNac name="fecNac" matInput [matDatepicker]="picker" placeholder="fecha Nacimiento" [(ngModel)]="empleado.fecNac">
+                <mat-hint>MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+        </p>
+        <p>
+            <mat-form-field class="w-full" appearance="fill">
+                <mat-label>AFP</mat-label>
+                <input #afp name="afp" matInput placeholder="Placeholder" [(ngModel)]="empleado.afp">
+            </mat-form-field>
+        </p>
+        <p>
+            <mat-form-field class="w-full" appearance="fill">
+                <mat-label>Sueldo</mat-label>
+                <input #sueldo name="sueldo" type="number" matInput placeholder="Placeholder" [(ngModel)]="empleado.sueldo">
+            </mat-form-field>
+        </p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button type="button" matButton mat-dialog-close>Cancel</button>
+        <button type="submit" matButton [mat-dialog-close]="empleado" cdkFocusInitial>Guardar</button>
+    </mat-dialog-actions>
